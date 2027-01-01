@@ -156,33 +156,32 @@ constant bool kKept [[function_constant(5)]];    // Not shown yet: it will be ma
 
 inline float dither(float2 pixel) { return (screen_noise(pixel) - 0.5f) / 1023.f; }
 
-// Lines inside a shape fade out far away, where they would fill it.
-inline float step_down(float distance) { return 1 - smoothstep(12.f, 30.f, distance); }
-// How much of an outline there is at a place: where the distance jumps, or the surface turns sharply.
-inline float outline_at(float2 uv, depth2d<float> depth, texture2d<float> normals, constant GpuFrame& f) {
-    constexpr sampler s(filter::nearest, address::clamp_to_edge);
-    // Never less than to the next place of the coarser grid that holds the distances, or lines would have gaps.
-    const float2 step = max(f.grade.w * 0.5f * f.screen.zw, 0.75f / float2(depth.get_width(), depth.get_height()));
-    const float2 ways[4] = {{1, 0}, {0, 1}, {0.7f, 0.7f}, {0.7f, -0.7f}};
-    const float middle = f.camera_near.w / max(depth.sample(s, uv), 1e-6f);
-    float line = 0;
-    for (int i = 0; i < 4; ++i) {
-        const float2 a = uv + ways[i] * step, b = uv - ways[i] * step;
-        const float da = f.camera_near.w / max(depth.sample(s, a), 1e-6f), db = f.camera_near.w / max(depth.sample(s, b), 1e-6f);
-        // A flat surface seen at an angle changes its distance evenly to both sides, so only what is left counts.
-        line = max(line, smoothstep(0.02f, 0.05f, abs(da + db - 2 * middle) / middle));
-        line = max(line, smoothstep(0.25f, 0.8f, length(normals.sample(s, a).xy - normals.sample(s, b).xy)) * step_down(middle));
-    }
-    return line;
+// --- Outlines ---
+// Whether a line goes through one place of the grid that holds distances and normals, which has every second pixel. It lies on the
+// nearer side of an edge and is one place wide.
+inline float line_at(int2 at, depth2d<float> depth, texture2d<float> normals, float near) {
+    const int2 last = int2(depth.get_width(), depth.get_height()) - 1;
+    const uint2 here = uint2(clamp(at, int2(0), last)), right = uint2(clamp(at + int2(1, 0), int2(0), last)), left = uint2(clamp(at - int2(1, 0), int2(0), last));
+    const uint2 below = uint2(clamp(at + int2(0, 1), int2(0), last)), above = uint2(clamp(at - int2(0, 1), int2(0), last));
+    // What is kept is one over the distance. It changes evenly along a flat surface, so what is left over is an edge.
+    const float middle = depth.read(here);
+    const float edge = (2 * middle - min(depth.read(right) + depth.read(left), depth.read(below) + depth.read(above))) / max(middle, 1e-6f);
+    // Where a surface turns sharply there is a line too. Far away these would fill the shape, so they fade.
+    const float2 n = normals.read(here).xy;
+    const float turn = max(length(n - normals.read(right).xy), length(n - normals.read(below).xy));
+    return max(smoothstep(0.03f, 0.08f, edge), smoothstep(0.3f, 0.8f, turn) * (1 - smoothstep(12.f, 30.f, near / max(middle, 1e-6f))));
 }
-// The same with soft edges. Distances and normals are only kept for every second pixel, so lines at an angle would look like
-// stairs. This looks at the four places around the pixel for which they are known, and blends between them.
-inline float smooth_outline_at(float2 uv, depth2d<float> depth, texture2d<float> normals, constant GpuFrame& f) {
-    const float2 size = float2(depth.get_width(), depth.get_height()), at = uv * size - 0.5f, corner = floor(at), k = at - corner;
-    const float2 first = (corner + 0.5f) / size, next = (corner + 1.5f) / size;
-    const float above = mix(outline_at(first, depth, normals, f), outline_at(float2(next.x, first.y), depth, normals, f), k.x);
-    const float below = mix(outline_at(float2(first.x, next.y), depth, normals, f), outline_at(next, depth, normals, f), k.x);
-    return smoothstep(0.15f, 0.85f, mix(above, below, k.y));
+// How much of an outline there is at a place of the picture. The nine places around it are blended softly and the result is cut to
+// the width that was asked for, or lines at an angle would look like stairs.
+inline float outline_at(float2 uv, depth2d<float> depth, texture2d<float> normals, constant GpuFrame& f) {
+    const float2 at = uv * float2(depth.get_width(), depth.get_height()) - 0.5f, middle = floor(at + 0.5f), k = at - middle;
+    const float2 share[3] = {0.5f * (0.5f - k) * (0.5f - k), 0.75f - k * k, 0.5f * (0.5f + k) * (0.5f + k)};
+    float sum = 0;
+    for (int y = 0; y < 3; ++y)
+        for (int x = 0; x < 3; ++x) sum += share[x].x * share[y].y * line_at(int2(middle) + int2(x, y) - 1, depth, normals, f.camera_near.w);
+    const float half_width = 0.5f * f.grade.w * f.screen.w * float(depth.get_height());
+    const float cut = half_width < 0.5f ? 0.75f - half_width * half_width : 0.5f * max(1.5f - half_width, 0.3f) * max(1.5f - half_width, 0.3f);
+    return smoothstep(max(cut - 0.2f, 0.f), cut + 0.2f, sum);
 }
 
 fragment float4 final_fragment(FinalVertex in [[stage_in]], texture2d<float> scene [[texture(0)]], texture2d<float> bloom [[texture(1)]],
@@ -191,7 +190,7 @@ fragment float4 final_fragment(FinalVertex in [[stage_in]], texture2d<float> sce
     constexpr sampler s(filter::linear, address::clamp_to_edge);
     float3 light = mix(scene.sample(s, in.uv).xyz, bloom.sample(s, in.uv).xyz, f.post.y) * f.post.x;
     float3 c = graded(aces_filmic(light), f.grade, f.tint.xyz);
-    if (f.grade.w > 0) c = mix(c, f.ink.xyz, smooth_outline_at(in.uv, depth, normals, f));
+    if (f.grade.w > 0) c = mix(c, f.ink.xyz, outline_at(in.uv, depth, normals, f));
     if (kBright) c *= highlight_gain(light, display.how.x);
     c = select(1.055f * pow(c, 1 / 2.4f) - 0.055f, c * 12.92f, c <= 0.0031308f);
     return float4(kKept ? c * display.how.y : c + dither(in.position.xy), 1);

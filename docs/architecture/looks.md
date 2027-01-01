@@ -52,7 +52,7 @@ as calm, alarm and the end. `always` holds for all three, and each can change wh
 | Style | |
 | :--- | :--- |
 | `lightSteps` | Light falls off in this many flat steps, as in a drawing. 0 for smoothly, 2 or 3 for a cartoon |
-| `outline`, `outlineColor` | Lines around things, in pixels on a screen 1080 high |
+| `outline`, `outlineColor` | Lines around things, in pixels on a screen 1080 high, 1 to 4. 0 for none |
 
 ## What a look cannot do
 
