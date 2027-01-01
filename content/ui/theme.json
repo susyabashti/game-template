@@ -1,0 +1,7 @@
+{
+  "colors": {
+    "ink": "#1f2544", "paper": "#f7f0e3", "well": "#e9e2d8", "line": "#cfc6bd", "mute": "#656a86",
+    "sun": "#ffb648", "sunHover": "#ffc768", "sunPressed": "#f0a232", "focus": "#4a78c8", "focusDeep": "#27407a", "quiet": "#a9c6ff", "danger": "#d9503a", "dangerDeep": "#862c1e",
+    "track": "#cbc4c0", "choice": "#dcd6d4", "paperHover": "#fffaf0", "paperPressed": "#e9e2d8", "offFill": "#dad5d0", "offLabel": "#6c6d7c", "offLine": "#a3a1a8", "padKey": "#343a5c"
+  }
+}

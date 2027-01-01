@@ -1,0 +1,10 @@
+{
+  "name": "Lantern Yard",
+  "always": {"saturation": 1.05, "airDensity": 0.006},
+  "morning": {"sun": "#fff0dc", "sunHeight": 46, "sunPower": 3.2},
+  "day": {"sun": "#ffd9ae", "sunHeight": 26, "sunPower": 3.6, "haze": "#e6c79c", "skyPower": 0.8, "lamps": 1.4},
+  "evening": {
+    "sun": "#ff9458", "sunHeight": 8, "sunPower": 1.5, "skyTop": "#24305c", "skyLow": "#7d5f88", "haze": "#e2946c", "skyPower": 0.42,
+    "fromAbove": "#4d5f9e", "fromAround": "#7a76a8", "fromHorizon": "#c98a78", "fromGround": "#6a5560", "lamps": 3.2, "exposure": 0.62, "bloom": 0.08, "airDensity": 0.012
+  }
+}

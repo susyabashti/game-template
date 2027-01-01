@@ -1,0 +1,7 @@
+{
+  "name": "Cold station at night",
+  "always": {
+    "sun": "#8fb6ff", "sunHeight": 52, "sunPower": 0.55, "haze": "#16324a", "skyTop": "#04060f", "skyLow": "#0a1a2c", "skyPower": 0.22, "fromAbove": "#3d5f9a", "fromAround": "#2f5a7a", "fromHorizon": "#3f8a9a", "fromGround": "#26343f",
+    "lamps": 4, "exposure": 0.95, "bloom": 0.14, "saturation": 0.8, "contrast": 1.14, "tint": "#dff0ff", "airDensity": 0.02, "airGlow": 0.75, "cornerShadow": 1.8
+  }
+}

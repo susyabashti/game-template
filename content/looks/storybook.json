@@ -1,0 +1,7 @@
+{
+  "name": "Warm storybook",
+  "always": {
+    "sun": "#ffdcae", "sunHeight": 38, "sunPower": 3.6, "haze": "#f2ddb6", "skyTop": "#6aa3c9", "skyLow": "#a9cbd2", "saturation": 1.18, "contrast": 0.96, "tint": "#fffaf0", "bloom": 0.09,
+    "fromAbove": "#8fb4cf", "fromAround": "#b9cbd0", "fromHorizon": "#f7deb4", "fromGround": "#c79f74", "cornerShadow": 1.3, "airDensity": 0.008
+  }
+}
