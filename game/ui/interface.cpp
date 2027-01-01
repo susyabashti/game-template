@@ -22,7 +22,6 @@ TextStyle big(float size, Colour c = kPaper) {
     return t;
 }
 
-constexpr Rect kWhole{0, 0, kWidth, kHeight};
 
 }  // namespace
 

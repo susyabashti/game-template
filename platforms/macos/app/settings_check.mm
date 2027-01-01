@@ -7,6 +7,7 @@
 #import "app/host.h"
 #import "app/offscreen.h"
 #include "render/display.h"
+#include "render/look.h"
 #include "scene/greybox.h"
 
 namespace ge {
@@ -213,7 +214,7 @@ void check_upscaling(Studio& s, const Picture& usual) {
 void check_hdr(Studio& s) {
     const auto up = [](float) {  // Into the sun, over the roofs.
         CameraPose p = plaza();
-        const float3 sun = sun_direction(look_for(Phase::kDay).sun_elevation, make_greybox(GreyboxLoad::kNormal).sun_heading);
+        const float3 sun = sun_direction(Daylight().look().sun_elevation, make_greybox(GreyboxLoad::kNormal).sun_heading);
         p.yaw = std::atan2(-sun.x, -sun.z), p.pitch = std::asin(sun.y) - 0.25f;
         return Studio::Moment{p, 2};
     };

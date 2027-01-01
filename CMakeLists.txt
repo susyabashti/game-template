@@ -14,9 +14,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_compile_options(-Wall -Wextra -Wshadow)
 add_compile_options(-ffp-contract=off)  # Apple silicon would round some sums differently, and a round must play out the same everywhere.
-if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
-  add_compile_options(-Wno-missing-field-initializers)  # Others also warn about fields left out by name, which is fine.
-endif()
+add_compile_options(-Wno-missing-field-initializers)  # Whatever is left out is empty, which is fine.
 enable_testing()
 
 add_subdirectory(engine)   # Knows nothing about any game.
