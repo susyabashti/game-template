@@ -171,8 +171,8 @@ void Interface::play(const Hud& hud) {
     const bool hurry = hud.left < 20;
     const Colour c = hurry ? mix(kPaper, kDanger, 0.5f + 0.5f * sin(float(ui_.now()) * 6)) : kPaper;
     p.icon("time", {bar.x + 20, bar.y + 12, 22, 22}, c);
-    p.digits(clock_text(hud.left), bar.x + 78, bar.y + 9, display(24, c));
-    const Rect track{bar.x + 116, bar.y + 18, bar.w - 140, 10};
+    p.digits(clock_text(hud.left), bar.x + 50, bar.y + 9, display(24, c));
+    const Rect track{bar.x + 122, bar.y + 18, bar.w - 146, 10};
     p.fill(track, kPaper.with(0.22f), 5);
     p.fill({track.x, track.y, max(track.w * saturate(hud.left / hud.day), 10.f), track.h}, hurry ? kDanger : kSun, 5);
     for (int i = 0; i < hud.lamps; ++i) {

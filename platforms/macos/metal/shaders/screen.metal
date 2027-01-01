@@ -170,9 +170,17 @@ inline float outline_at(float2 uv, depth2d<float> depth, texture2d<float> normal
         const float da = f.camera_near.w / max(depth.sample(s, a), 1e-6f), db = f.camera_near.w / max(depth.sample(s, b), 1e-6f);
         // A flat surface seen at an angle changes its distance evenly to both sides, so only what is left counts.
         line = max(line, smoothstep(0.02f, 0.05f, abs(da + db - 2 * middle) / middle));
-        line = max(line, smoothstep(0.35f, 0.8f, length(normals.sample(s, a).xy - normals.sample(s, b).xy)) * step_down(middle));
+        line = max(line, smoothstep(0.25f, 0.8f, length(normals.sample(s, a).xy - normals.sample(s, b).xy)) * step_down(middle));
     }
     return line;
+}
+// The same with soft edges. Otherwise lines at an angle look like stairs.
+inline float smooth_outline_at(float2 uv, depth2d<float> depth, texture2d<float> normals, constant GpuFrame& f) {
+    const float2 pixel = f.screen.zw;
+    float sum = 2 * outline_at(uv, depth, normals, f);
+    const float2 ways[4] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    for (int i = 0; i < 4; ++i) sum += outline_at(uv + ways[i] * pixel, depth, normals, f);
+    return saturate(sum / 4);
 }
 
 fragment float4 final_fragment(FinalVertex in [[stage_in]], texture2d<float> scene [[texture(0)]], texture2d<float> bloom [[texture(1)]],
@@ -181,7 +189,7 @@ fragment float4 final_fragment(FinalVertex in [[stage_in]], texture2d<float> sce
     constexpr sampler s(filter::linear, address::clamp_to_edge);
     float3 light = mix(scene.sample(s, in.uv).xyz, bloom.sample(s, in.uv).xyz, f.post.y) * f.post.x;
     float3 c = graded(aces_filmic(light), f.grade, f.tint.xyz);
-    if (f.grade.w > 0) c = mix(c, f.ink.xyz, outline_at(in.uv, depth, normals, f));
+    if (f.grade.w > 0) c = mix(c, f.ink.xyz, smooth_outline_at(in.uv, depth, normals, f));
     if (kBright) c *= highlight_gain(light, display.how.x);
     c = select(1.055f * pow(c, 1 / 2.4f) - 0.055f, c * 12.92f, c <= 0.0031308f);
     return float4(kKept ? c * display.how.y : c + dither(in.position.xy), 1);

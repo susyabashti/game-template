@@ -48,7 +48,10 @@ void Music::update(std::string_view piece, float seconds, float age) {
     }
     if (waiting_) {
         const int sound = bank_.find(piece_.c_str());
-        if (sound >= 0 && bank_.clip(sound, 0)) main_ = start(piece_, age > 0.1f ? age : 0, age > 0.1f ? 0.6f : 0, now), waiting_ = false;
+        if (sound >= 0 && bank_.clip(sound, 0)) {
+            main_ = start(piece_, age > 0.1f ? age : 0, age > 0.1f ? 0.6f : 0, now);
+            waiting_ = !main_.voice;  // While nothing listens, such as before the speakers start, the mixer may have no room. Then it asks again.
+        }
     }
     if (over_.voice && now > over_until_) {
         fade(over_, 1.8f);

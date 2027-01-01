@@ -401,6 +401,8 @@ void test_music() {
     };
     run("music/menu", 0.2f);
     for (int i = 0; i < 3; ++i) bank.put(i, 0, tone(200 + 50 * float(i), 20, 0.3f, 2));
+    for (int i = 0; i < 2000; ++i) m.set_bus(Bus::kMusic, 1);  // The speakers have not started yet, and orders pile up.
+    music.update("music/menu");
     run("music/menu", 0.5f);
     CHECK(level(render(m, 0.2f), 0) > -40, "a piece that was loaded late is not heard");
     run("music/game", 5.13f);

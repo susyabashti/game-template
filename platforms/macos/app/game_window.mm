@@ -560,7 +560,10 @@ static void set_bright(CAMetalLayer* layer, bool bright) {
 // Lets the game run in real time until something is true. Slow machines get plenty of it.
 - (bool)within:(float)seconds until:(const std::function<bool()>&)done {
     const CFTimeInterval end = CACurrentMediaTime() + seconds;
-    while (!done() && CACurrentMediaTime() < end) [NSRunLoop.mainRunLoop runMode:NSDefaultRunLoopMode beforeDate:[NSDate dateWithTimeIntervalSinceNow:0.01]];
+    while (CACurrentMediaTime() < end) {
+        if (done()) return true;  // Asked once: the answer may be another one the next time.
+        [NSRunLoop.mainRunLoop runMode:NSDefaultRunLoopMode beforeDate:[NSDate dateWithTimeIntervalSinceNow:0.01]];
+    }
     return done();
 }
 
