@@ -1,0 +1,35 @@
+# macOS
+.DS_Store
+
+# Build output
+build/
+.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.gputrace
+*.metallib
+*.air
+
+# Local worktrees and per-user settings
+.worktrees/
+.claude/worktrees/
+.claude/settings.local.json
+
+# Python and node tooling
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+
+# What the preview pages are packed into, and source pictures that are fetched again when needed
+art/**/dist/
+art/**/sheets/
+
+# Secrets
+certificates/
+.env
+.env.*
+*.pem
+*.p12
+*.mobileprovision
