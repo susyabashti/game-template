@@ -54,7 +54,7 @@ const uint32_t barrel = add_model(scene, model);                           // sc
 | :--- | :--- |
 | `bounds`, `sunHeading` | The space players are in, and where the sun stands, in degrees from north |
 | `solids` | What is solid: `box`, `cylinder` or `hull`, with a `material` that decides how steps sound and what flies off when it is hit. `seeThrough` ones hide nothing |
-| `grounds`, `waters` | Uneven ground, and water one can swim in |
+| `grounds`, `water` | Uneven ground, and water one can swim in |
 | `spots` | Places with a name that the rules look for, such as `lamp` |
 | `spawns` | Where players begin, and on which side |
 | `lamps` | Lights that always burn |

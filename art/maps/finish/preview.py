@@ -1,4 +1,4 @@
-"""Pictures of a finished map without a Mac, lit like the approved art book. Good for a page to look at, not for the last word:
+"""Pictures of a finished map without a Mac, lit much like the game. Good for a page to look at, not for the last word:
 
     python art/maps/finish/preview.py lantern-yard MAP.glb OUT [view ...]
 

@@ -1,0 +1,79 @@
+{
+  "title": "Lantern Yard",
+  "intro": "The sample of this template, as a page to look at, walk through and listen to. Approve each thing, or write what should change.",
+  "groups": [
+    {
+      "name": "The place",
+      "about": "Walk around in it with the arrow keys, and try it in the light of another look.",
+      "items": [
+        {
+          "id": "yard-plan",
+          "kind": "map",
+          "name": "The plan in plain blocks",
+          "map": "lantern-yard",
+          "look": "lantern-yard",
+          "plain": true,
+          "wide": true,
+          "note": "This comes first for every map. Only once the plan feels right does the art begin.",
+          "facts": [
+            "18 by 14 m",
+            "10 lanterns"
+          ]
+        },
+        {
+          "id": "yard-finished",
+          "kind": "map",
+          "name": "The finished yard",
+          "map": "lantern-yard",
+          "look": "lantern-yard",
+          "wide": true,
+          "note": "The same plan with its surfaces, doors, plants and lamps.",
+          "facts": [
+            "18 by 14 m",
+            "10 lanterns"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Things in it",
+      "about": "Turn them around. \"Shape\" shows them as plain clay.",
+      "items": [
+        {
+          "id": "hand-lantern",
+          "kind": "model",
+          "name": "Hand lantern",
+          "model": "content/props/yard/hand-lantern.glb",
+          "look": "lantern-yard",
+          "note": "Brass, glass and a wooden grip.",
+          "facts": [
+            "24 by 47 cm"
+          ]
+        },
+        {
+          "id": "rain-barrel",
+          "kind": "model",
+          "name": "Rain barrel",
+          "model": "content/props/yard/rain-barrel.glb",
+          "look": "lantern-yard",
+          "note": "Weathered staves and iron hoops."
+        }
+      ]
+    },
+    {
+      "name": "Sound",
+      "items": [
+        {
+          "id": "lighting",
+          "kind": "sound",
+          "name": "Lighting a lantern",
+          "sounds": [
+            "lamps/lit",
+            "places/gust"
+          ],
+          "note": "The click, the flame, and a gust of wind."
+        }
+      ]
+    }
+  ]
+}

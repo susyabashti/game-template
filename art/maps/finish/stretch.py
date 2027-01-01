@@ -1,3 +1,9 @@
+"""Finds where the picture of a surface is stretched, such as round corners: python3 -I stretch.py MAP.glb ['{"cobbles": 4}']
+
+Each line is a material, how much of it is stretched, and where the most is. After it can stand how many metres the picture of a
+material should cover, where the usual size in the map is not the right one. Patterns that run one way, such as planks, show up
+here without being wrong, so look before changing anything.
+"""
 import json,struct,sys,numpy as np,collections
 f=sys.argv[1]; r=open(f,'rb').read(); n=struct.unpack_from('<I',r,12)[0]; d=json.loads(r[20:20+n]); b=r[28+n:]
 T={5126:'f4',5123:'u2',5125:'u4',5121:'u1',5122:'i2',5120:'i1'};C={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}
