@@ -6,6 +6,7 @@
 #include <iterator>
 
 #include "core/json.h"
+#include "core/math.h"
 
 namespace ge {
 namespace {

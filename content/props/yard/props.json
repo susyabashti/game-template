@@ -1,0 +1,35 @@
+{
+ "format": 1,
+ "props": [
+  {
+   "id": "hand-lantern",
+   "name": "Hand lantern",
+   "model": "hand-lantern.glb",
+   "look": "A brass lantern with four panes of glass, a live flame and a wooden grip.",
+   "size": [
+    0.24,
+    0.4,
+    0.24
+   ],
+   "collision": "cylinder",
+   "sound": "metal",
+   "triangles": 4934,
+   "texture": 1024
+  },
+  {
+   "id": "rain-barrel",
+   "name": "Rain barrel",
+   "model": "rain-barrel.glb",
+   "look": "Weathered staves, iron hoops and a wooden lid with a handle.",
+   "size": [
+    0.757,
+    1.008,
+    0.761
+   ],
+   "collision": "cylinder",
+   "sound": "wood",
+   "triangles": 7880,
+   "texture": 1024
+  }
+ ]
+}

@@ -8,15 +8,10 @@ import os
 import tempfile
 
 import bpy
-from mathutils import Matrix
 
 from . import shapes
 from .build import assemble, tris
-from .catalog import CLUTTER, PROPS
-
-# By tier. Tier 0 is the small loose clutter, which is drawn by the dozen.
-SIZE = {0: 256, 1: 2048, 2: 1024, 3: 1024}
-TRIANGLES = {0: 300, 1: 12000, 2: 8000, 3: 5000}  # ceilings from docs/architecture/content-pipeline.md
+from .catalog import PROPS, SIZES
 
 
 def _only(ob):
@@ -131,16 +126,16 @@ def _collision(body, dims):
 
 
 def bake(slug, folder, spp=16, scale=1.0):
-    d = PROPS.get(slug) or CLUTTER[slug]
+    d = PROPS[slug]
     s = bpy.context.scene
-    ob = assemble(shapes.begin(slug) and _build(d), slug, hull=d.get("hull"))
+    ob = assemble(shapes.begin(slug) and _build(d), slug, hull=d["hull"])
     live = _split_live(ob)
-    room = TRIANGLES[d["tier"]]
+    pixels, room = SIZES[d["size"]]
     glassy = sum(tris(o) for o in live)
     if glassy > room * 0.55:
         for o in live:
             _slim(o, tris(o) * room * 0.55 / glassy)
-    px = int(SIZE[d["tier"]] * scale)
+    px = int(pixels * scale)
     _unwrap(ob, px)
     _slim(ob, room - sum(tris(o) for o in live))
     s.cycles.use_denoising = False
@@ -206,9 +201,7 @@ def bake(slug, folder, spp=16, scale=1.0):
     for k in list(ob.keys()):
         if k not in ("dims",):
             del ob[k]
-    big = d.get("scale", 1)
-    ob.data.transform(Matrix.Scale(big, 4))
-    dims = [x * big for x in ob["dims"]]
+    dims = list(ob["dims"])
     del ob["dims"]
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, slug + ".glb")

@@ -1,51 +1,35 @@
-"""The list of props. Each map file registers its props here with the facts designers need."""
+"""The list of props. Each file in art/props/sets registers its props here."""
+import glob
+import importlib
+import os
+import sys
 
 PROPS = {}
-CLUTTER = {}
-MAPS = {
-    "village": "Sunlit Mediterranean village plaza",
-    "workshop": "Clockwork toy workshop",
-    "harbor": "Golden-hour harbor tavern and pier",
-    "kitchen": "The rats' kitchen",
-    "gulch": "Redrock Gulch, a Wild West town",
-    "baths": "The Rivals' Baths, an old swimming bath",
-    "layover": "Frozen Layover, an airliner on a glacier",
-    "lido": "The Coral Lido, a swimming bath by the sea",
-}
-TIERS = {1: ("Large", 150, 200), 2: ("Medium", 100, 125), 3: ("Tiny", 50, 75)}
+# How many pixels its textures have, and how many triangles it may have. docs/architecture/content-pipeline.md says why.
+SIZES = {"large": (2048, 12000), "medium": (1024, 8000), "small": (1024, 5000), "tiny": (256, 300)}
 
 
-def prop(map_, tier, slug, name, hp, look, tell, body="box", sound="wood", yaw=28, pitch=16,
-         surface=None):
-    """look: what it is made of and what makes it recognisable.
-    tell: what gives it away in play, or why it is good to hide as.
-    body: the collision shape: box, cylinder or capsule.
-    surface: extra gloss for the whole prop, as glTF extensions: coat or sheen."""
-    lo, hi = TIERS[tier][1:]
-    assert lo <= hp <= hi, f"{slug}: {hp} HP is outside {lo} to {hi} for tier {tier}"
+def prop(size, slug, name, look, body="box", sound="wood", surface=None, hull=None, **facts):
+    """size: how large it is beside a person, one of SIZES. `tiny` is for things that lie about by the dozen.
+    look: what it is made of and what makes it recognisable, in one sentence. The review page shows it.
+    body: the simple shape that stands for it when something hits it: box, cylinder, capsule, or None.
+    sound: the material it sounds like.
+    surface: extra gloss for the whole prop: {"coat": 0 to 1} or {"sheen": 0 to 1}.
+    hull: width, depth and height of its body, around the middle, when a handle sticks out of it.
+    facts: whatever else this game wants to know about it, such as hp=120. They end up in props.json."""
+    assert size in SIZES, f"{slug}: {size} is not one of {list(SIZES)}"
 
-    def wrap(fn):
-        PROPS[slug] = dict(map=map_, tier=tier, slug=slug, name=name, hp=hp, look=look, tell=tell, body=body,
-                           sound=sound, yaw=yaw, pitch=pitch, surface=surface or {}, build=fn)
-        return fn
+    def wrap(build):
+        home = os.path.splitext(os.path.basename(build.__code__.co_filename))[0]
+        PROPS[slug] = dict(set=home, size=size, slug=slug, name=name, look=look, body=body, sound=sound, surface=surface or {}, hull=hull, facts=facts, build=build)
+        return build
     return wrap
 
 
-def thing(map_, slug, name, scale, grams, shape, material, look, flutters=False, hull=None,
-          surface=None, yaw=28, pitch=24):
-    """A small loose thing that only scatters. Nobody can hide as one, so it has no HP.
-    scale: how much larger than life it is. The props are drawn chunky, such as a hand bell 62 cm
-    tall, and at its real size a button beside them could not be seen from standing height.
-    shape: what the physics uses: ball, box or cylinder, the last one upright.
-    material: a name from map.json, which decides how it sounds.
-    flutters: falls slowly and flies up when someone runs past.
-    hull: width, depth and height, before `scale`, of the body the physics uses, around the axis x = y = 0. Give it when
-    a handle sticks out. Without it, the size is measured and the origin is the middle of the whole thing."""
-    assert shape in ("ball", "box", "cylinder"), slug
-
-    def wrap(fn):
-        CLUTTER[slug] = dict(map=map_, tier=0, slug=slug, name=name, scale=scale, grams=grams, shape=shape, body=None,
-                             material=material, look=look, flutters=flutters, hull=hull, yaw=yaw, pitch=pitch,
-                             surface=surface or {}, build=fn)
-        return fn
-    return wrap
+def load():
+    """All props of all sets."""
+    sets = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sets")
+    sys.path[:0] = [sets] if sets not in sys.path else []
+    for path in sorted(glob.glob(os.path.join(sets, "*.py"))):
+        importlib.import_module(os.path.splitext(os.path.basename(path))[0])
+    return PROPS

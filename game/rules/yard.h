@@ -12,6 +12,8 @@
 namespace yard {
 
 using namespace ge;
+// The engine's own, which give the same on every machine, and not the system's of the same name.
+using ge::acos, ge::asin, ge::atan2, ge::cos, ge::exp, ge::sin, ge::tan;
 
 constexpr int kMostPlayers = 4;
 constexpr float kEye = 1.62f;                    // Above the feet.
