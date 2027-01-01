@@ -9,7 +9,7 @@ point is what makes the way we work possible.
 
 | | Ours | Unreal | Unity | Godot |
 | :--- | :--- | :--- | :--- | :--- |
-| Made for Apple silicon | Yes | Through a layer | Through a layer | Through a layer |
+| Made for Apple silicon | Yes, and only for it | General | General | General |
 | Works without an editor | Yes | No | Hardly | Mostly |
 | Large open worlds | No | Best | Yes | Some |
 | Other systems | Each needs its own renderer | Ready | Ready | Ready |

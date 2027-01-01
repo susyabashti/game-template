@@ -18,14 +18,14 @@ to friends, or the program `platforms/server` on a rented computer. All three us
 - **Both sides have to be the same build.** The name of the game, the map and the messages go into a number that is compared first.
 
 To change what is sent, change `messages.h` and `messages.cpp` together, and run `game-online`: it plays a round over a network
-that loses one message in ten.
+that loses one message in twelve.
 
 ## Where it works today
 
 Friends on the same network can join with a code. Over the internet it works with a server that everybody can reach:
 
 ```bash
-cmake -S . -B build -G Ninja && cmake --build build --target LanternYardServer
+cmake -S . -B build -G Ninja && cmake --build build --target game_server
 build/platforms/server/LanternYardServer --address 203.0.113.7
 ```
 

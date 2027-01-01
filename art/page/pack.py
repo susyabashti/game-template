@@ -10,12 +10,13 @@ Every ITEM has an `id` that never changes, because answers are saved under it, a
 
     pictures  "pictures": [["Name", "file"], ...]. With `"choose": true` one of them is to be picked.
     model     "model": "a .glb file", and a "cover" picture if the page should not draw one itself.
-    map       "map": "lantern-yard", "cover", and "stands" {"Name": [[x, y, z], [look at x, y, z]]} if not those of its plan.
+    map       "map": "lantern-yard", "cover", and "stands" {"Name": [[x, y, z], [look at x, y, z]]} if not the VIEWS of its plan.
+              Without a map.glb, or with "plain": true, it is shown as plain blocks.
     sound     "sounds": [["Name", "file"], ...], or names from content/audio/sounds.json.
     film      "film": "an .mp4 file".
 
 A model or a map can name a "look" from content/looks to start with. OUT can be looked at with any small web server
-and is published as it is. Needs Pillow and numpy, ffmpeg, and gltf-transform and gltfpack from npm.
+and is published as it is. Needs Pillow and numpy, ffmpeg, and gltfpack from npm.
 """
 import base64
 import glob
@@ -119,20 +120,27 @@ def model(file, name, out, most=1024):
 def map_(item, out):
     """What walking needs: what is solid, where its lamps hang, its rooms, and places to start from."""
     name = item["map"]
-    d = json.load(open(found(f"content/maps/{name}/map.json")))
-    stands = item.pop("stands", None)
-    if not stands:
-        sys.path[:0] = [os.path.join(ROOT, "art", "maps")]
-        plan = importlib.import_module(name.replace("-", "_") + ".plan")
-        stands = {k.capitalize(): [[eye[0], eye[1] - EYES, eye[2]], to] for k, (eye, to, _) in getattr(plan, "VIEWS", {}).items() if k != "above"}
+    folder = os.path.join(ROOT, "art", "maps")
+    sys.path[:0] = [folder] if folder not in sys.path else []
+    import blocks
+    plan = importlib.import_module(name.replace("-", "_") + ".plan")
+    layout = plan.build()
+    d, whole = layout.game(), layout.everything()        # The blocks of the layout, which are simpler to walk on than what the game gets.
+    stands = item.pop("stands", None) or {k.capitalize(): [[eye[0], eye[1] - EYES, eye[2]], to] for k, (eye, to, _) in getattr(plan, "VIEWS", {}).items() if k != "above"}
     if not stands:
         first = d["spawns"][0]["at"]
         stands = {"Start": [first, [0, first[1] + EYES, 0]]}
-    walk = dict(bounds=d["bounds"], sunHeading=d["sunHeading"], solids=d["solids"], grounds=d.get("grounds", []), waters=d.get("waters", []), rooms=[dict(lo=z["lo"], hi=z["hi"]) for z in d["zones"] if z.get("sound") == "room"],
+    keep = ("shape", "size", "at", "turn", "part")
+    walk = dict(bounds=d["bounds"], sunHeading=d["sunHeading"], solids=[{k: s[k] for k in keep if k in s} for s in whole["solids"]], grounds=whole["grounds"], waters=whole["waters"], rooms=[dict(lo=z["lo"], hi=z["hi"]) for z in d["zones"] if z["sound"] == "room"],
                 lamps=[s["at"] for s in d["spots"] if s["tag"] == "lamp"] + [l["at"] for l in d["lamps"]], stands=[dict(name=k, at=at, to=to) for k, (at, to) in stands.items()])
     item["map"] = f"models/{item['id']}-walk.json"
     json.dump(walk, open(os.path.join(out, item["map"]), "w"), separators=(",", ":"))
-    item["model"] = model(found(f"content/maps/{name}/map.glb"), item["id"], out)
+    made = os.path.join(CONTENT, "maps", name, "map.glb")
+    with tempfile.TemporaryDirectory() as tmp:
+        if item.pop("plain", False) or not os.path.exists(made):
+            made = os.path.join(tmp, "blocks.glb")
+            blocks.write(layout, made)
+        item["model"] = model(made, item["id"], out)
 
 
 def sounds(item, out):
