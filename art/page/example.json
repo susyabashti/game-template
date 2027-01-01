@@ -3,6 +3,55 @@
   "intro": "The sample of this template, as a page to look at, walk through and listen to. Approve each thing, or write what should change.",
   "groups": [
     {
+      "name": "The look",
+      "about": "Five files with light, air and style, drawn by the game itself. Nothing else differs between them.",
+      "items": [
+        {
+          "id": "look",
+          "kind": "pictures",
+          "choose": true,
+          "wide": true,
+          "name": "Which look should the game have?",
+          "note": "Lantern Yard is the one the sample uses.",
+          "pictures": [
+            [
+              "Lantern Yard",
+              "docs/pictures/look-lantern-yard.jpg"
+            ],
+            [
+              "Warm storybook",
+              "docs/pictures/look-storybook.jpg"
+            ],
+            [
+              "Ink and flat colour",
+              "docs/pictures/look-ink.jpg"
+            ],
+            [
+              "Cold night",
+              "docs/pictures/look-cold-station.jpg"
+            ],
+            [
+              "Fog",
+              "docs/pictures/look-fog.jpg"
+            ]
+          ]
+        },
+        {
+          "id": "menu",
+          "kind": "pictures",
+          "name": "The main menu",
+          "wide": true,
+          "pictures": [
+            [
+              "Main menu",
+              "docs/pictures/menu.jpg"
+            ]
+          ],
+          "note": "The game's own picture of its first screen."
+        }
+      ]
+    },
+    {
       "name": "The place",
       "about": "Walk around in it with the arrow keys, and try it in the light of another look.",
       "items": [
@@ -31,7 +80,8 @@
           "facts": [
             "18 by 14 m",
             "10 lanterns"
-          ]
+          ],
+          "cover": "docs/pictures/look-lantern-yard.jpg"
         }
       ]
     },
@@ -75,5 +125,6 @@
         }
       ]
     }
-  ]
+  ],
+  "cover": "docs/pictures/play.jpg"
 }

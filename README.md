@@ -3,6 +3,8 @@
 The base for our games: an engine of our own, a small finished sample game, the tools that make its art and sound, and the way
 of working that goes with them. Press **Use this template** on GitHub to start a new game from it.
 
+![The same yard in five looks](docs/pictures/looks.jpg)
+
 The sample is **Lantern Yard**. One to four players light every lantern in an old yard before night falls, and the wind blows
 some of them out again. It is small on purpose, but it has one of everything a game needs:
 
@@ -15,6 +17,10 @@ some of them out again. It is small on purpose, but it has one of everything a g
 | Sound | Steps, lamps, wind, menus, three pieces of music |
 | Looks | The same place in five styles, from sunny to storybook, ink drawing, cold night and fog |
 | Ways to check | Tests, pictures drawn by GitHub's Macs for every pull request, and a page on which everything is approved |
+
+| The main menu | Lighting a lantern |
+| :---: | :---: |
+| ![The main menu](docs/pictures/menu.jpg) | ![Lighting a lantern](docs/pictures/play.jpg) |
 
 ## Start a new game
 

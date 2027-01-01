@@ -3,6 +3,8 @@
 One small file decides the light, the air and the style of a whole game: `content/looks/<name>.json`. Nothing else has to change,
 neither models nor maps nor code. The sample comes with five.
 
+![The five looks](../pictures/looks.jpg)
+
 | File | Is |
 | :--- | :--- |
 | `lantern-yard` | Warm late sun, as the sample is played |
