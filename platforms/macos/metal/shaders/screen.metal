@@ -161,7 +161,8 @@ inline float step_down(float distance) { return 1 - smoothstep(12.f, 30.f, dista
 // How much of an outline there is at a place: where the distance jumps, or the surface turns sharply.
 inline float outline_at(float2 uv, depth2d<float> depth, texture2d<float> normals, constant GpuFrame& f) {
     constexpr sampler s(filter::nearest, address::clamp_to_edge);
-    const float2 step = f.grade.w * 0.5f * f.screen.zw;
+    // Never less than to the next place of the coarser grid that holds the distances, or lines would have gaps.
+    const float2 step = max(f.grade.w * 0.5f * f.screen.zw, 0.75f / float2(depth.get_width(), depth.get_height()));
     const float2 ways[4] = {{1, 0}, {0, 1}, {0.7f, 0.7f}, {0.7f, -0.7f}};
     const float middle = f.camera_near.w / max(depth.sample(s, uv), 1e-6f);
     float line = 0;
@@ -174,13 +175,14 @@ inline float outline_at(float2 uv, depth2d<float> depth, texture2d<float> normal
     }
     return line;
 }
-// The same with soft edges. Otherwise lines at an angle look like stairs.
+// The same with soft edges. Distances and normals are only kept for every second pixel, so lines at an angle would look like
+// stairs. This looks at the four places around the pixel for which they are known, and blends between them.
 inline float smooth_outline_at(float2 uv, depth2d<float> depth, texture2d<float> normals, constant GpuFrame& f) {
-    const float2 pixel = f.screen.zw;
-    float sum = 2 * outline_at(uv, depth, normals, f);
-    const float2 ways[4] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-    for (int i = 0; i < 4; ++i) sum += outline_at(uv + ways[i] * pixel, depth, normals, f);
-    return saturate(sum / 4);
+    const float2 size = float2(depth.get_width(), depth.get_height()), at = uv * size - 0.5f, corner = floor(at), k = at - corner;
+    const float2 first = (corner + 0.5f) / size, next = (corner + 1.5f) / size;
+    const float above = mix(outline_at(first, depth, normals, f), outline_at(float2(next.x, first.y), depth, normals, f), k.x);
+    const float below = mix(outline_at(float2(first.x, next.y), depth, normals, f), outline_at(next, depth, normals, f), k.x);
+    return smoothstep(0.15f, 0.85f, mix(above, below, k.y));
 }
 
 fragment float4 final_fragment(FinalVertex in [[stage_in]], texture2d<float> scene [[texture(0)]], texture2d<float> bloom [[texture(1)]],

@@ -4,5 +4,5 @@
     "sun": "#fff2d8", "sunHeight": 44, "sunPower": 3.4, "haze": "#cfe8ee", "skyTop": "#4aa7d6", "skyLow": "#9ad4e4", "lightSteps": 3, "outline": 2.2, "outlineColor": "#1c1a2c", "saturation": 1.32, "contrast": 1.06,
     "shadowSoftness": 0, "bloom": 0.02, "airDensity": 0, "cornerShadow": 0.5
   },
-  "evening": {"sun": "#ff9a6a", "sunHeight": 14, "sunPower": 2.4, "skyTop": "#2b2f6b", "skyLow": "#d9706e", "haze": "#f2a074", "fromAbove": "#5a5fa8", "fromAround": "#8a78ae", "lamps": 3}
+  "evening": {"saturation": 1.12, "sun": "#ffb283", "sunHeight": 14, "sunPower": 2.4, "skyTop": "#2b2f6b", "skyLow": "#d9706e", "haze": "#f2a074", "fromAbove": "#5a5fa8", "fromAround": "#8a78ae", "lamps": 3}
 }
