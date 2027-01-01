@@ -1,0 +1,7 @@
+{
+  "name": "Fog that hides things",
+  "always": {
+    "sun": "#cfd6cf", "sunHeight": 24, "sunPower": 0.7, "haze": "#8b938c", "skyTop": "#7c857f", "skyLow": "#878f88", "skyPower": 0.5, "fromAbove": "#7d8a86", "fromAround": "#7a837c", "fromHorizon": "#8d9188", "fromGround": "#4c4a42",
+    "airDensity": 0.14, "airFalloff": 0.05, "airGlow": 0.2, "airDistance": 60, "saturation": 0.42, "contrast": 1.12, "tint": "#f2fff4", "lamps": 2.6, "exposure": 0.6, "bloom": 0.12, "cornerShadow": 2.2, "shadowSoftness": 0.2
+  }
+}

@@ -1,0 +1,20 @@
+# This game: its rules, its screens and its sounds. Plain C++20, with no platform dependencies.
+file(GLOB_RECURSE game_files CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp)
+list(FILTER game_files EXCLUDE REGEX "/tests/")
+add_library(game STATIC ${game_files})
+target_include_directories(game PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_definitions(game PRIVATE GAME_NAME="${GAME_NAME}" GAME_VERSION="${GAME_VERSION}")
+target_link_libraries(game PUBLIC engine)
+
+# One program for each part: tests/<part>_tests.cpp.
+file(GLOB test_files CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/tests/*_tests.cpp)
+foreach(file ${test_files})
+  get_filename_component(name ${file} NAME_WE)
+  string(REPLACE _tests "" part ${name})
+  add_executable(game_${part}_tests ${file})
+  target_include_directories(game_${part}_tests PRIVATE ${PROJECT_SOURCE_DIR}/engine/tests)
+  target_compile_definitions(game_${part}_tests PRIVATE GE_CONTENT="${PROJECT_SOURCE_DIR}/content" GE_UI_ATLAS="${PROJECT_BINARY_DIR}/tools/ui_atlas/ui.atlas")
+  target_link_libraries(game_${part}_tests PRIVATE game)
+  add_dependencies(game_${part}_tests ui_atlas_file)
+  add_test(NAME game-${part} COMMAND game_${part}_tests)
+endforeach()

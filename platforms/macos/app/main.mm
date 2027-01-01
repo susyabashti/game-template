@@ -1,0 +1,20 @@
+#import <AppKit/AppKit.h>
+
+#import "app/game_window.h"
+#import "app/offscreen.h"
+
+int main(int argc, const char** argv) {
+    @autoreleasepool {
+        std::vector<std::string> args(argv + 1, argv + argc);
+        // Tests, pictures and the steps of a build stay out of the Dock. The Mac reads this as soon as the app first asks it for
+        // anything, and NSApplication's activationPolicy comes too late: the icon jumps in and out again. A window changes it back.
+        if (!args.empty()) [(NSMutableDictionary*)NSBundle.mainBundle.infoDictionary setObject:@YES forKey:@"LSBackgroundOnly"];
+        int code = 0;
+        if (ge::run_offscreen(args, code)) return code;
+        NSApplication* app = NSApplication.sharedApplication;
+        GameAppDelegate* delegate = [[GameAppDelegate alloc] initWithArguments:args];
+        app.delegate = delegate;
+        [app run];
+    }
+    return 0;
+}
