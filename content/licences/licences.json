@@ -68,14 +68,36 @@
    "text": "ui/fonts/nunito-license.txt"
   },
   {
+   "id": "vsco",
+   "group": "Sounds",
+   "name": "VSCO 2 Community Edition",
+   "by": "Versilian Studios",
+   "use": "Instruments in the music",
+   "licence": "CC0 1.0, public domain",
+   "short": "CC0",
+   "url": "https://versilian-studios.com/vsco-community/",
+   "about": "Given to everyone by its makers. Anybody may use, change and sell it, and nobody has to be named."
+  },
+  {
    "id": "vcsl",
    "group": "Sounds",
    "name": "Versilian Community Sample Library",
    "by": "Versilian Studios and contributors",
-   "use": "Recordings in the sound of the opening",
+   "use": "Instruments in the music and the opening",
    "licence": "CC0 1.0, public domain",
    "short": "CC0",
    "url": "https://github.com/sgossner/VCSL",
+   "about": "Given to everyone by its makers. Anybody may use, change and sell it, and nobody has to be named."
+  },
+  {
+   "id": "kenney",
+   "group": "Sounds",
+   "name": "Kenney audio packs and OpenGameArt",
+   "by": "Kenney and rubberduck",
+   "use": "Recordings in the sounds of steps, paper and cloth",
+   "licence": "CC0 1.0, public domain",
+   "short": "CC0",
+   "url": "https://kenney.nl/assets/category:Audio",
    "about": "Given to everyone by its makers. Anybody may use, change and sell it, and nobody has to be named."
   },
   {

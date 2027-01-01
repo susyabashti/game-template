@@ -1,7 +1,7 @@
 // Everything that is only for show and never lasts: dust, sparks, sparkles, splashes, flames, smoke and short lights.
 //
 // The functions are ready-made effects. For one of your own, fill a Mote and add() it: every number of it is explained
-// below, and the page of effects (art/effects) shows what each kind looks like.
+// below.
 #pragma once
 #include <functional>
 #include <vector>

@@ -7,7 +7,7 @@
 //   if (key_pressed) opening.skip(now);
 //   OpeningPicture p = opening_picture(opening.look(now), {width, height});
 //
-// The page on which the film was approved, and how its pictures and sounds are made: art/opening.
+// How its pictures and sounds were made: art/opening in Prop Hunt, see docs/more-in-prop-hunt.md.
 #pragma once
 #include <vector>
 
